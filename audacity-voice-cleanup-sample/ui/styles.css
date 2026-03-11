@@ -1,0 +1,170 @@
+:root {
+  --bg: #f4f7ff;
+  --ink: #0f172a;
+  --muted: #334155;
+  --card: #ffffff;
+  --line: #dbe3f5;
+  --accent: #0ea5e9;
+  --accent-2: #22c55e;
+  --warn: #f59e0b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 10% 10%, #dbeafe 0, transparent 40%),
+    radial-gradient(circle at 90% 90%, #cffafe 0, transparent 38%),
+    var(--bg);
+}
+
+.app-shell {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+  display: grid;
+  gap: 14px;
+}
+
+.hero {
+  background: linear-gradient(120deg, #0f172a, #1d4ed8);
+  color: #eff6ff;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.hero h1 {
+  margin: 6px 0 8px;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 0;
+  opacity: 0.9;
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.panel h2 {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+}
+
+.file-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.file-picker input {
+  width: 100%;
+}
+
+button {
+  border: 0;
+  background: linear-gradient(90deg, var(--accent), #2563eb);
+  color: #fff;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+.status {
+  margin: 10px 0 0;
+  color: var(--muted);
+}
+
+.player-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.player-grid article {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.player-grid h3 {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+}
+
+audio {
+  width: 100%;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+}
+
+.metrics p {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+  background: #f8fafc;
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.badge.pending {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.badge.pass {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge.check {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin: 8px 0 0;
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    padding: 12px 10px 24px;
+  }
+
+  .panel,
+  .hero {
+    padding: 14px;
+  }
+}

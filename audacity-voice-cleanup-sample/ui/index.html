@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audacity Cleanup Demo UI</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <p class="eyebrow">Work Sample UI</p>
+        <h1>Audacity Voice Cleanup Comparator</h1>
+        <p>
+          Upload your exported WAV, compare against the bundled reference, and get
+          instant pass/check feedback.
+        </p>
+      </section>
+
+      <section class="panel controls">
+        <h2>1) Upload Your File</h2>
+        <label class="file-picker" for="userFile">
+          <span>Select cleaned mono WAV</span>
+          <input id="userFile" type="file" accept=".wav,audio/wav" />
+        </label>
+        <p class="hint">Expected format: WAV, mono preferred, 16 kHz recommended.</p>
+        <button id="compareBtn" disabled>Compare With Reference</button>
+        <p id="status" class="status">Load a file to start.</p>
+      </section>
+
+      <section class="panel players">
+        <h2>2) Listen</h2>
+        <div class="player-grid">
+          <article>
+            <h3>Raw Input</h3>
+            <audio controls src="../assets/raw/voice_noisy.wav"></audio>
+          </article>
+          <article>
+            <h3>Reference Clean</h3>
+            <audio controls src="../assets/reference/voice_clean_reference.wav"></audio>
+          </article>
+          <article>
+            <h3>Your Cleaned File</h3>
+            <audio id="userPlayer" controls></audio>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel results">
+        <h2>3) Comparison Results</h2>
+        <div id="badge" class="badge pending">Pending</div>
+        <div class="metrics" id="metrics">
+          <p>Reference RMS: <strong id="refRms">--</strong></p>
+          <p>Your RMS: <strong id="yourRms">--</strong></p>
+          <p>Reference Peak: <strong id="refPeak">--</strong></p>
+          <p>Your Peak: <strong id="yourPeak">--</strong></p>
+          <p>Diff RMS: <strong id="diffRms">--</strong></p>
+        </div>
+        <p class="hint">Pass threshold: Diff RMS below -24.00 dBFS.</p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
